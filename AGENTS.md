@@ -73,6 +73,7 @@ This file is the project's global index — it describes **how the system works 
 - **Project commands** (setup, dev, tests, lint) → `commands.md`, never here and never in module files.
 - **Focused rules that don't fit here** (git, docs, security…) → auxiliary `.md` files at the root, listed in **Auxiliary Files**. They complement this file, never replace it.
 - **Examples and the *why* behind a rule** → a document in `docs/` (format in [documentation-rules.md](documentation-rules.md)); here only the rule and a one-line pointer.
+- **Technical decisions** → `docs/decisions/`, one file per subject with the discarded options (see [documentation-rules.md](documentation-rules.md)).
 
 **File names:** the content always lives in `AGENTS.md` (read by most agents). Next to each `AGENTS.md` — at the root and in every module folder — keep a `CLAUDE.md` containing only `@AGENTS.md`, so Claude Code loads the same file. Never write rules in the `CLAUDE.md`.
 
@@ -103,7 +104,8 @@ _List all auxiliary `.md` files at the project root and what each one contains._
 
 - [`commit-rules.md`](commit-rules.md) — commit, branch, push, and PR rules
 - [`commands.md`](commands.md) — how to set up, run, test, and lint the project
-- [`documentation-rules.md`](documentation-rules.md) — how to write code documentation (OKF)
+- [`documentation-rules.md`](documentation-rules.md) — how to write code documentation (OKF) and record technical decisions
+- [`environment.md`](environment.md) — environments, external tools, and accounts: what the agent may touch (optional)
 - [`sub-claude.md`](sub-claude.md) — blank template for module files
 
 ## Architecture & Orchestration

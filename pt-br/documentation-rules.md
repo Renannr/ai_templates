@@ -26,6 +26,9 @@ Dois nomes de arquivo reservados organizam o bundle e não podem ser usados para
 docs/
 ├── index.md          ← listagem raiz
 ├── log.md            ← histórico de atualizações da raiz
+├── decisions/
+│   ├── index.md
+│   └── connection-pools.md
 ├── modules/
 │   ├── index.md
 │   ├── auth.md
@@ -66,10 +69,19 @@ Campos do frontmatter (apenas `type` é obrigatório):
 | `tags`        | Strings curtas para categorização transversal           |
 | `timestamp`   | Data/hora ISO 8601 da última mudança significativa      |
 
+## Decisões Técnicas
+
+Toda decisão técnica é registrada em `docs/decisions/`: dimensionamento (instância, pool, limite), escolha de recurso ou serviço, modelo de deploy e qualquer requisito técnico que alguém possa contestar.
+
+- **Um arquivo por assunto**, com `type: Decision` no frontmatter
+- **Conteúdo obrigatório:** data, o que foi decidido, **as opções descartadas e o porquê** — decisão sem alternativa registrada não sobrevive à primeira pessoa que discordar
+- **Mudou a decisão?** Revise o arquivo existente, marcando o que mudou e por quê — nunca crie um segundo arquivo sobre o mesmo assunto
+- **Comentário de código e descrição de PR apontam para a decisão**, nunca a substituem
+
 ## Quando documentar
 
 - **Novo módulo ou camada** — crie um documento de conceito para ele.
-- **Decisão de arquitetura** — registre no `log.md` com data e motivo.
+- **Decisão técnica** — registre em `docs/decisions/` (veja **Decisões Técnicas**) e acrescente ao `log.md`.
 - **Comportamento alterado** — atualize o documento afetado e acrescente ao `log.md`.
 
 Mantenha os documentos curtos e focados: um conceito por arquivo. Se um documento crescer além de um tópico, divida-o.
@@ -80,3 +92,4 @@ Mantenha os documentos curtos e focados: um conceito por arquivo. Se um document
 - **Não crie documentos de conceito sem `type` no frontmatter** — é o único requisito rígido, e é o que torna o arquivo descobrível.
 - **Não use `index.md` ou `log.md` para conteúdo de conceito** — são reservados.
 - **Não duplique conhecimento** — linke entre documentos em vez de copiar texto.
+- **Não registre decisão sem as opções descartadas** — nem só em comentário de código ou descrição de PR.
