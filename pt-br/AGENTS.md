@@ -73,6 +73,7 @@ Este arquivo é o índice global do projeto — descreve **como o sistema funcio
 - **Comandos do projeto** (setup, dev, testes, lint) → `commands.md`, nunca aqui e nunca em arquivos de módulo.
 - **Regras focadas que não cabem aqui** (git, documentação, segurança…) → arquivos `.md` auxiliares na raiz, listados em **Arquivos Auxiliares**. Complementam este arquivo, nunca o substituem.
 - **Exemplos e o *porquê* de uma regra** → um documento em `docs/` (formato em [documentation-rules.md](documentation-rules.md)); aqui só a regra e um ponteiro de uma linha.
+- **Decisões técnicas** → `docs/decisions/`, um arquivo por assunto com as opções descartadas (veja [documentation-rules.md](documentation-rules.md)).
 
 **Nome dos arquivos:** o conteúdo fica sempre no `AGENTS.md` (lido pela maioria dos agentes). Ao lado de cada `AGENTS.md` — na raiz e em cada pasta de módulo — mantenha um `CLAUDE.md` contendo só `@AGENTS.md`, para o Claude Code carregar o mesmo arquivo. Nunca escreva regras no `CLAUDE.md`.
 
@@ -103,7 +104,8 @@ _Liste aqui todos os arquivos `.md` auxiliares da raiz do projeto e o que cada u
 
 - [`commit-rules.md`](commit-rules.md) — regras de commit, branch, push e PR
 - [`commands.md`](commands.md) — como configurar, rodar, testar e dar lint no projeto
-- [`documentation-rules.md`](documentation-rules.md) — como escrever a documentação do código (OKF)
+- [`documentation-rules.md`](documentation-rules.md) — como escrever a documentação do código (OKF) e registrar decisões técnicas
+- [`environment.md`](environment.md) — ambientes, ferramentas externas e contas: o que o agente pode tocar (opcional)
 - [`sub-claude.md`](sub-claude.md) — template zerado dos arquivos de módulo
 
 <!-- ex:

@@ -26,6 +26,9 @@ Two reserved filenames organize the bundle and must not be used for concept docu
 docs/
 ├── index.md          ← root listing
 ├── log.md            ← root update history
+├── decisions/
+│   ├── index.md
+│   └── connection-pools.md
 ├── modules/
 │   ├── index.md
 │   ├── auth.md
@@ -66,10 +69,19 @@ Frontmatter fields (only `type` is required):
 | `tags`        | Short strings for cross-cutting categorization       |
 | `timestamp`   | ISO 8601 datetime of the last significant change     |
 
+## Technical Decisions
+
+Every technical decision is recorded in `docs/decisions/`: sizing (instance, pool, limit), choice of a resource or service, deployment model, and any technical requirement someone could challenge.
+
+- **One file per subject**, with `type: Decision` in the frontmatter
+- **Required content:** date, what was decided, **the discarded options, and why** — a decision without its alternatives doesn't survive the first person who disagrees
+- **Decision changed?** Revise the existing file, marking what changed and why — never create a second file on the same subject
+- **Code comments and PR descriptions point to the decision**, they never replace it
+
 ## When to document
 
 - **New module or layer** — create a concept document for it.
-- **Architecture decision** — record it in `log.md` with date and reason.
+- **Technical decision** — record it in `docs/decisions/` (see **Technical Decisions**) and append to `log.md`.
 - **Changed behavior** — update the affected document and append to `log.md`.
 
 Keep documents short and focused: one concept per file. If a document grows beyond one topic, split it.
@@ -80,3 +92,4 @@ Keep documents short and focused: one concept per file. If a document grows beyo
 - **Do not create concept documents without a `type` in the frontmatter** — it's the only hard requirement, and it's what makes the file discoverable.
 - **Do not use `index.md` or `log.md` for concept content** — they are reserved.
 - **Do not duplicate knowledge** — link between documents instead of copying text.
+- **Do not record a decision without the discarded options** — or only in a code comment or PR description.
