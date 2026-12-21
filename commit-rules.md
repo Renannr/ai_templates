@@ -1,61 +1,61 @@
 # commit-rules.md — GIT GUIDELINES
 
-Regras de versionamento do projeto. Seguir este guia garante histórico limpo, PRs revisáveis e deploys previsíveis.
+Project versioning rules. Following this guide ensures a clean history, reviewable PRs, and predictable deploys.
 
-## Verificação de branch antes de implementar
+## Branch check before implementing
 
-Verifique a branch atual com `git branch --show-current`. Se estiver em `main`, `staging` ou `develop`, **não comece** — crie uma nova branch:
+Check the current branch with `git branch --show-current`. If you are on `main`, `staging`, or `develop`, **do not start** — create a new branch:
 
-- Nova funcionalidade → `feat/<nome>`
-- Correção de bug → `fix/<nome>`
-- Tarefa técnica/infra → `chore/<nome>`
-- Refactor → `refactor/<nome>`
-- Documentação → `docs/<nome>`
-- Correção urgente em produção → `hotfix/<nome>`
+- New feature → `feat/<name>`
+- Bug fix → `fix/<name>`
+- Technical/infra task → `chore/<name>`
+- Refactor → `refactor/<name>`
+- Documentation → `docs/<name>`
+- Urgent production fix → `hotfix/<name>`
 
-## Lint e Testes antes do Commit
+## Lint and tests before commit
 
-> **⚠ Não commite sem rodar lint e testes.** Código quebrado polui o histórico e trava o CI.
+> **⚠ Do not commit without running lint and tests.** Broken code pollutes history and blocks CI.
 
 <!-- ex: npm run lint && npm run typecheck && npm run test -->
 
-## Quando fazer um Commit
+## When to commit
 
-Após concluir a implementação e rodar lint e testes, sugira commitar. Nunca execute sem autorização.
+After completing the implementation and running lint and tests, suggest committing. Never execute without authorization.
 
-> **⚠ NUNCA execute `git commit` sem ser solicitado.**
+> **⚠ NEVER run `git commit` unless asked.**
 
-## Quando fazer Push e PR
+## When to push and open a PR
 
-Após tudo concluído, pode sugerir o push. Nunca execute sem autorização explícita.
+After everything is done, you may suggest the push. Never execute without explicit authorization.
 
-> **⚠ NUNCA execute `git push` nem abra PR sem ser solicitado e autorizado.**
+> **⚠ NEVER run `git push` or open a PR unless asked and authorized.**
 
 ## Commits — Conventional Commits
 
-Padrão: `<tipo>(<escopo opcional>): <descrição curta>`
+Format: `<type>(<optional scope>): <short description>`
 
-**Tipos:**
+**Types:**
 
-| Tipo       | Quando usar                                   |
+| Type       | When to use                                   |
 | ---------- | --------------------------------------------- |
-| `feat`     | nova funcionalidade visível ao usuário        |
-| `fix`      | correção de bug                               |
-| `refactor` | mudança de código sem alterar comportamento   |
-| `chore`    | tarefas de manutenção (deps, config, scripts) |
-| `docs`     | apenas documentação                           |
-| `test`     | adição ou correção de testes                  |
-| `perf`     | melhoria de performance                       |
-| `ci`       | mudanças em pipelines de CI/CD                |
+| `feat`     | new user-visible functionality                |
+| `fix`      | bug fix                                       |
+| `refactor` | code change without altering behavior         |
+| `chore`    | maintenance tasks (deps, config, scripts)     |
+| `docs`     | documentation only                            |
+| `test`     | adding or fixing tests                        |
+| `perf`     | performance improvement                       |
+| `ci`       | changes to CI/CD pipelines                    |
 
-**Regras:**
+**Rules:**
 
-- Inglês, imperativo, sem ponto final: `add`, `fix`, `remove` — não `added`, `fixes`
-- Máximo 72 caracteres na primeira linha
-- Escopo identifica o módulo: `feat(auth):`, `fix(users):` ou apenas `feat:`
-- Breaking changes: `feat(api)!:` com detalhes no corpo do commit
+- English, imperative, no trailing period: `add`, `fix`, `remove` — not `added`, `fixes`
+- Maximum 72 characters on the first line
+- Scope identifies the module: `feat(auth):`, `fix(users):` or just `feat:`
+- Breaking changes: `feat(api)!:` with details in the commit body
 
-**Exemplos:**
+**Examples:**
 
 ```
 feat(auth): add JWT refresh token rotation
@@ -64,7 +64,7 @@ refactor(feed): extract pagination logic to helper
 chore: update drizzle-orm to v0.30
 ```
 
-Breaking change com corpo:
+Breaking change with body:
 
 ```
 feat(payments)!: replace Stripe with Adyen
@@ -74,58 +74,58 @@ BREAKING CHANGE: PaymentIntent shape changed — see migration guide
 
 ## Branches
 
-Inspirado no Git Flow, com nomenclatura curta:
+Inspired by Git Flow, with short naming:
 
 ```
-main        ← produção (sempre estável)
-develop     ← integração das features
-└── feat/<descricao>
-└── fix/<descricao>
-└── chore/<descricao>
-└── refactor/<descricao>
-└── docs/<descricao>
-└── hotfix/<descricao>    ← urgente, direto de main
+main        ← production (always stable)
+develop     ← feature integration
+└── feat/<description>
+└── fix/<description>
+└── chore/<description>
+└── refactor/<description>
+└── docs/<description>
+└── hotfix/<description>    ← urgent, straight from main
 ```
 
-Nomenclatura: `kebab-case`, curta e descritiva — `feat/user-avatar`, `fix/signup-validation`.
+Naming: `kebab-case`, short and descriptive — `feat/user-avatar`, `fix/signup-validation`.
 
-**Ciclo:**
+**Flow:**
 
-1. Crie a branch a partir de `develop` (ou `main` para hotfix)
-2. Commits atômicos — um assunto por commit, sempre após lint e testes verdes
-3. Abra PR para `develop` ao concluir
+1. Create the branch from `develop` (or `main` for hotfix)
+2. Atomic commits — one subject per commit, always after lint and tests pass
+3. Open a PR to `develop` when done
 
-## Regras técnicas de Push
+## Technical push rules
 
-- **Nunca force-push em `main` ou `develop`**
-- Force-push em branches pessoais é permitido após rebase — use `--force-with-lease`
-- Prefira rebase a merge para manter histórico linear: `git rebase develop`
-- Faça push só ao concluir — evita rebase em branch que já está na origin
+- **Never force-push to `main` or `develop`**
+- Force-push on personal branches is allowed after rebase — use `--force-with-lease`
+- Prefer rebase over merge to keep history linear: `git rebase develop`
+- Push only when done — avoids rebasing a branch that is already on origin
 
 ## Pull Requests
 
-_Preencha as regras específicas do projeto._
+_Fill in the project-specific rules._
 
-### Tamanho
-_Defina o tamanho máximo esperado de um PR._
-<!-- ex: Idealmente menos de 400 linhas. PRs maiores devem ser justificados. -->
+### Size
+_Define the expected maximum PR size._
+<!-- ex: Ideally fewer than 400 lines. Larger PRs must be justified. -->
 
-### Revisão
-_Defina quantos aprovadores são necessários._
-<!-- ex: Mínimo 1 aprovação. PRs que afetam auth ou banco exigem 2. -->
+### Review
+_Define how many approvals are required._
+<!-- ex: Minimum 1 approval. PRs affecting auth or the database require 2. -->
 
 ### CI
-_Liste os checks obrigatórios antes do merge._
-<!-- ex: lint, typecheck e testes devem passar. -->
+_List the mandatory checks before merge._
+<!-- ex: lint, typecheck, and tests must pass. -->
 
-### Descrição
-_Descreva o que deve constar na descrição de um PR._
-<!-- ex: O que foi feito, por que, e como testar. Screenshots para mudanças visuais. -->
+### Description
+_Describe what a PR description should contain._
+<!-- ex: What was done, why, and how to test. Screenshots for visual changes. -->
 
-## O que NÃO Fazer
+## What NOT to Do
 
-- **Não execute `git commit` ou `git push` sem autorização explícita** — nem mesmo em sessões onde já houve autorização anterior
-- **Não commite diretamente em `main`, `staging` ou `develop`** — sempre via PR
-- **Não misture assuntos no mesmo commit** — um commit, uma responsabilidade
-- **Não use mensagens vagas** — `fix bug`, `update`, `WIP` não são aceitáveis
-- **Não force-push em branches compartilhadas** — prefira `--force-with-lease` em branches pessoais
+- **Do not run `git commit` or `git push` without explicit authorization** — not even in sessions where authorization was given earlier
+- **Do not commit directly to `main`, `staging`, or `develop`** — always via PR
+- **Do not mix subjects in the same commit** — one commit, one responsibility
+- **Do not use vague messages** — `fix bug`, `update`, `WIP` are not acceptable
+- **Do not force-push to shared branches** — prefer `--force-with-lease` on personal branches
