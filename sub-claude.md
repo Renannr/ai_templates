@@ -1,27 +1,34 @@
 # sub-claude.md — MODULE TEMPLATE
 
-Blank template for module-level guidelines. **This file always stays at the project root, next to `CLAUDE.md`** — it is the single source of truth for the module document format.
+Blank template for module-level guidelines. **This file always stays at the project root, next to `AGENTS.md`** — it is the single source of truth for the module file format.
 
-When you need to create module guidelines, **copy this file** into the module folder as `CLAUDE.md` (or `AGENTS.md`) and fill in the sections below — e.g. `src/modules/users/CLAUDE.md`. Never rewrite the format from scratch and never copy an existing module's file as a base: copying this template is what keeps every sub-CLAUDE consistent.
+To create a module file, **copy this file** into the module folder as `AGENTS.md`, fill in the sections below, and add a `CLAUDE.md` next to it containing only `@AGENTS.md` — e.g. `src/modules/users/AGENTS.md`. Never rewrite the format from scratch and never copy an existing module's file as a base.
 
 ## Rules for module files
 
+> **A module file is a rule, not documentation.** It states the patterns to follow and what not to do in that folder — never what the code does, which changes at every refactor. If a line only describes a file or a function, delete it.
+
 - **Copy, don't recreate** — always start from this template so all module files share the same structure
-- **Delete what you don't fill in** — a section that doesn't apply to the module must be removed from the copy; only filled-in sections stay
-- **Only module-specific content** — business rules, local patterns, and constraints of this module
-- **No project commands** — setup, dev, test, and lint live in the root `commands.md`
-- **No global rules** — they live in the root `CLAUDE.md`; link to it instead of copying
-- **Keep it short** — if the module grows complex, split into more focused docs (see `documentation-rules.md`)
+- **Delete what you don't fill in** — only filled-in sections stay in the copy
+- **Only module-specific content** — no global rules (link to the root `AGENTS.md` instead) and no project commands (they live in `commands.md`)
+- **Same writing rules as the root file** — rules, not stories; no code blocks except short terminal commands; 200 lines max
+- **Examples and the *why*** → a document in `docs/` (see `documentation-rules.md`); here only the rule and a one-line pointer
+- **Register it** in the module files list of the root `AGENTS.md`
+- **Too big?** Move the rules of a subfolder into its own module file (e.g. `integrations/redis/AGENTS.md`)
 
 ---
 
 > **Template:** fill in the sections below for each module. Delete any section you leave empty.
 
-## Module Purpose
+# <folder>/ — <role in a few words>
 
-_What is this module responsible for? One paragraph, including its boundaries: what it owns and what it does not._
+_One line on the boundaries: what this module owns and what it does not._
 
-<!-- ex: The users module owns user accounts: registration, profile data, and deactivation. It does not handle authentication (see the auth module) or permissions (see the roles module). -->
+<!-- ex:
+# users/ — user accounts
+
+Owns registration, profile data, and deactivation. Does not handle authentication (see `../auth/AGENTS.md`) or permissions (see `../roles/AGENTS.md`).
+-->
 
 ## Business Rules
 
@@ -35,7 +42,7 @@ _The domain rules specific to this module._
 
 ## Local Patterns
 
-_Patterns used inside this module that deviate from the global conventions — with short examples._
+_Patterns used inside this module that deviate from the global conventions._
 
 <!-- ex:
 - All service functions return `Result<T, Error>` instead of throwing
@@ -51,46 +58,11 @@ _What not to do in this module, known pitfalls, performance notes._
 - The profile photo field is stored as a URL, never as base64
 -->
 
-## Key Files
+## Entry Points
 
-_List the most important files of this module._
+_Only the 1-3 files where work in this module starts — one line each, with the role, never the contents. Do not list every file._
 
 <!-- ex:
-- `src/modules/users/users.service.ts` — business logic
-- `src/modules/users/users.routes.ts` — HTTP handlers
-- `src/modules/users/users.schema.ts` — input validation
+- `users.routes.ts` — HTTP entry, delegates to the service
+- `users.service.ts` — business rules
 -->
-
----
-
-## Filled-in example
-
-_A complete, minimal example of what a module file looks like after filling this template in (the "users" module):_
-
-```markdown
-# CLAUDE.md — users module
-
-## Module Purpose
-
-Owns user accounts: registration, profile data, and deactivation. Does not handle
-authentication (see `../auth/CLAUDE.md`) or permissions (see `../roles/CLAUDE.md`).
-
-## Business Rules
-
-- A user can have at most 3 active sessions
-- Deactivating a user is a soft delete — the record stays for audit
-- Email must be verified before the user can publish content
-
-## Constraints & Gotchas
-
-- Never query the sessions table directly — always go through `SessionService`
-- The profile photo field is stored as a URL, never as base64
-
-## Key Files
-
-- `users.service.ts` — business logic
-- `users.routes.ts` — HTTP handlers
-- `users.schema.ts` — input validation
-```
-
-Note: the example omits "Local Patterns" because it doesn't apply to this module — that's the "delete what you don't fill in" rule in action.
